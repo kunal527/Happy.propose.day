@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>She Said YES 💍❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.card,.letter,.memory{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:420px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+animation:fadeIn 1.5s ease;
+z-index:2;
+}
+
+h1{font-size:2.2rem;margin-bottom:10px}
+h2{font-size:1.3rem;margin-bottom:12px;font-weight:400}
+p{font-size:1rem;line-height:1.6;margin-bottom:15px}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:1rem;
+cursor:pointer;
+margin-top:15px;
+transition:.3s;
+background:white;
+color:#ff5f8a;
+font-weight:600;
+}
+
+#ring{
+font-size:80px;
+display:none;
+animation:ringPulse 1.5s infinite;
+margin-top:10px
+}
+
+@keyframes ringPulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+.date{
+opacity:0;
+animation:dateFade 2s ease forwards;
+animation-delay:1.5s;
+}
+
+@keyframes dateFade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.clock{margin-top:5px}
+
+.letter,.memory{display:none}
+.letter p{text-align:left}
+
+.heart{
+position:absolute;
+color:rgba(255,255,255,.7);
+animation:float 6s infinite linear;
+z-index:1
+}
+
+@keyframes float{
+from{transform:translateY(100vh);opacity:1}
+to{transform:translateY(-10vh);opacity:0}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:explode 1s ease-out forwards;
+z-index:3
+}
+
+@keyframes explode{
+from{transform:translate(0,0);opacity:1}
+to{transform:translate(var(--x),var(--y));opacity:0}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PROPOSAL -->
+<div class="card" id="proposal">
+<h1>Happy Propose Day ❤️</h1>
+<h2>My Dearest Chikku 🥹🌹</h2>
+
+<p>You are my happiness, my peace, and my forever.</p>
+
+<h2>Will you be mine forever? 💍</h2>
+
+<button onclick="yesClicked()">YES 💖</button>
+<button onclick="noClicked()">NO 🙈</button>
+
+<div id="ring">💍</div>
+
+<div class="date">
+📅 30 August 2025
+<div class="clock" id="clock">⏰ 10:00 PM</div>
+</div>
+
+<p style="margin-top:15px;">— Kunal ❤️</p>
+</div>
+
+<!-- LOVE LETTER -->
+<div class="letter" id="letter">
+<h1>My Love Letter to You, Chikku 💌</h1>
+
+<p>
+<strong>📅 30 August 2025 • ⏰ 10:00 PM</strong><br><br>
+Dear Chikku,<br><br>
+This wasn’t just a question.
+It was my heart choosing you, always.
+</p>
+
+<p>
+I promise to love you in every version of life.
+</p>
+
+<p style="text-align:right;">
+Forever yours,<br>
+<strong>Kunal ❤️</strong>
+</p>
+
+<button onclick="openMemory()">Save This Moment 💾</button>
+</div>
+
+<!-- MEMORY PAGE -->
+<div class="memory" id="memory">
+<h1>💍 She Said YES 💖</h1>
+
+<p>
+On <strong>30 August 2025</strong><br>
+at <strong>10:00 PM</strong><br><br>
+<strong>Chikku</strong> said YES 🥹❤️
+</p>
+
+<p>
+This moment is now forever.<br>
+Saved in time. Saved in heart.
+</p>
+
+<p style="margin-top:20px;">
+— Kunal ❤️
+</p>
+</div>
+
+<script>
+let yesSize=1;
+
+function noClicked(){
+yesSize+=0.3;
+document.querySelector("button").style.transform=`scale(${yesSize})`;
+}
+
+function yesClicked(){
+document.getElementById("ring").style.display="block";
+launchFireworks();
+setTimeout(()=>{
+document.getElementById("proposal").style.display="none";
+document.getElementById("letter").style.display="block";
+},1200);
+}
+
+function openMemory(){
+document.getElementById("letter").style.display="none";
+document.getElementById("memory").style.display="block";
+}
+
+function launchFireworks(){
+for(let i=0;i<40;i++){
+const c=document.createElement("div");
+c.classList.add("confetti");
+c.style.left="50%";
+c.style.top="50%";
+c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+c.style.setProperty("--x",`${(Math.random()-.5)*300}px`);
+c.style.setProperty("--y",`${(Math.random()-.5)*300}px`);
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),1000);
+}
+}
+
+function createHeart(){
+const h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=Math.random()*20+15+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,400);
+
+function updateClock(){
+const now=new Date();
+let h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();
+let ap=h>=12?"PM":"AM";
+h=h%12||12;
+document.getElementById("clock").innerHTML=
+`⏰ ${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${ap}`;
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+</body>
+</html>
